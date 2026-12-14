@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-This repository demonstrates a production-ready DevSecOps pipeline built for **NexusCore Technologies**, a Series A fintech startup processing $2M in daily transactions. The pipeline implements automated security scanning at every stage of the development lifecycle.
+This repository demonstrates a DevSecOps pipeline built for **NexusCore Technologies**, a Series A fintech startup processing $2M in daily transactions. The pipeline implements automated security scanning at every stage of the development lifecycle.
 
 ### Business Context
 - **Client**: NexusCore Technologies (Fintech - Payment Processing)
@@ -19,26 +19,29 @@ This repository demonstrates a production-ready DevSecOps pipeline built for **N
 |------|---------|-------|
 | **CodeQL** | Static Application Security Testing (SAST) | Build |
 | **Trivy** | Dependency & Container Scanning (SCA) | Build |
-| **Gitleaks** | Secret Detection | Pre-commit |
+| **Gitleaks** | Secret Detection | Build |
 | **Trivy IaC** | Infrastructure as Code Security | Build |
 
 ## Architecture
 
 ```
-Developer Push --> GitHub Actions --> Security Scans --> Docker Build --> AWS Deployment
+Developer Push --> GitHub Actions --> Security Scans --> Results in GitHub Security tab
                         |
                         ├── SAST (CodeQL)
                         ├── SCA (Trivy)
                         ├── Secret Scan (Gitleaks)
-                        └── IaC Scan (Trivy)
+                        ├── IaC Scan (Trivy)
+                        └── Docker Build --> Container Scan (Trivy)
 ```
+
+The Terraform code defines AWS resources for scanning only. It is never applied, so nothing is deployed to AWS.
 
 ## Security Findings
 
 This project intentionally includes vulnerabilities for educational purposes:
 
 ### SAST Findings (CodeQL)
-- SQL Injection in user lookup function
+- SQL Injection in user lookup function (planted, but not flagged by CodeQL)
 - Command Injection in ping endpoint
 - Server-Side Template Injection (SSTI)
 
@@ -47,7 +50,7 @@ This project intentionally includes vulnerabilities for educational purposes:
 - Multiple vulnerabilities in Flask 2.0.1
 
 ### IaC Findings (Trivy)
-- S3 bucket without encryption
+- S3 bucket with public access block disabled
 - Security group with overly permissive rules
 
 ## Skills Demonstrated
